@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liminal — The courses the century actually needs</title>
+<meta name="description" content="Liminal builds intellectually serious, interdisciplinary courses for schools — and the teacher training and platform that let any school deliver them. First course: Artificial Intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf7f0; --paper2:#f3eee3; --panel:#f1ebdf;
+  --ink:#191510; --ink2:#574e43; --ink3:#8c8273;
+  --green:#1d5b52; --green-deep:#123f39; --amber:#bc6a2b;
+  --line:#e7dfd1; --line2:#d8cebc;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+em{font-style:italic}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--green)}
+.eyebrow.amber{color:var(--amber)}
+.serif{font-family:var(--display)}
+
+/* ---- nav ---- */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(8px);
+  background:rgba(250,247,240,0);border-bottom:1px solid transparent;transition:background .3s ease,border-color .3s ease}
+nav.scrolled{background:rgba(250,247,240,.86);border-bottom:1px solid var(--line)}
+.navin{max-width:1080px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:18px}
+.brand{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:.01em}
+.brand .dot{color:var(--amber)}
+.navlinks{margin-left:auto;display:flex;gap:26px;align-items:center}
+.navlinks a{font-size:13.5px;color:var(--ink2);font-weight:500;transition:color .2s}
+.navlinks a:hover{color:var(--green)}
+.navcta{font-size:13.5px;font-weight:600;color:var(--green);border:1.5px solid var(--green);padding:7px 15px;border-radius:100px;transition:all .2s}
+.navcta:hover{background:var(--green);color:var(--paper)}
+@media(max-width:640px){.navlinks a:not(.navcta){display:none}}
+
+/* ---- hero ---- */
+.hero{padding:78px 0 64px;position:relative}
+.chip{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;color:var(--ink2);
+  background:var(--panel);border:1px solid var(--line2);padding:7px 15px;border-radius:100px;margin-bottom:30px}
+.chip b{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(188,106,43,.16)}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(40px,7.4vw,76px);line-height:1.02;letter-spacing:-.018em;max-width:16ch}
+.hero h1 .hl{position:relative;white-space:nowrap}
+.hero h1 .strike{color:var(--ink3);font-weight:400}
+.hero h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:3px;background:var(--amber);
+  transform:scaleX(0);transform-origin:left;animation:strike 1s .7s cubic-bezier(.6,0,.2,1) forwards}
+.hero h1 .keep{color:var(--green)}
+.hero .deck{font-size:clamp(16px,1.9vw,19.5px);color:var(--ink2);max-width:60ch;margin-top:28px;line-height:1.6}
+.hero .deck b{color:var(--ink);font-weight:600}
+@keyframes strike{to{transform:scaleX(1)}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---- generic section ---- */
+section{padding:66px 0}
+.sechead{max-width:60ch}
+.sechead h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,40px);line-height:1.12;letter-spacing:-.012em;margin:12px 0 0}
+.sechead p.lead{font-size:17px;color:var(--ink2);margin-top:18px;line-height:1.6}
+
+/* gap two-col */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:8px}
+.split .blk h3{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink);font-weight:600;margin-bottom:10px}
+.split .blk p{color:var(--ink2);font-size:15.5px}
+@media(max-width:720px){.split{grid-template-columns:1fr;gap:30px}}
+
+/* beliefs */
+.beliefs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}
+.belief{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:4px;padding:26px 24px 28px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.belief:hover{transform:translateY(-4px);box-shadow:0 16px 36px -22px rgba(18,63,57,.4)}
+.belief .bn{font-family:var(--display);font-style:italic;font-size:19px;color:var(--amber)}
+.belief h4{font-family:var(--display);font-weight:600;font-size:21px;margin:8px 0 11px;line-height:1.15}
+.belief p{font-size:14.5px;color:var(--ink2);line-height:1.55}
+@media(max-width:720px){.beliefs{grid-template-columns:1fr}}
+
+/* ---- signature: durable vs transient ---- */
+.moat{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.moatgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--paper)}
+.moatcol{padding:32px 30px}
+.moatcol.left{border-right:1px solid var(--line2)}
+.moatcol .lab{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:9px}
+.moatcol.left .lab{color:var(--ink3)}
+.moatcol.right .lab{color:var(--green)}
+.moatcol .lab span.tag{font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--ink3);font-size:12px}
+.transient{display:flex;flex-direction:column;gap:13px}
+.transient li{list-style:none;font-size:15px;color:var(--ink3);position:relative;width:fit-content;animation:breathe 6s ease-in-out infinite}
+.transient li:nth-child(2){animation-delay:1.1s}
+.transient li:nth-child(3){animation-delay:2.2s}
+.transient li:nth-child(4){animation-delay:3.3s}
+.transient li::after{content:"";position:absolute;left:0;right:0;top:52%;height:1.5px;background:var(--ink3);opacity:.55}
+@keyframes breathe{0%,100%{opacity:.32}50%{opacity:.62}}
+.durable{display:flex;flex-direction:column;gap:14px}
+.durable li{list-style:none;font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1;color:var(--ink);letter-spacing:-.01em}
+.durable li:last-child{color:var(--green)}
+.moatnote{font-size:15px;color:var(--ink2);margin-top:26px;max-width:62ch;line-height:1.6}
+.moatnote b{color:var(--ink);font-weight:600}
+@media(max-width:720px){.moatgrid{grid-template-columns:1fr}.moatcol.left{border-right:none;border-bottom:1px solid var(--line2)}}
+@media(prefers-reduced-motion:reduce){.transient li{animation:none;opacity:.5}.hero h1 .strike::after{animation:none;transform:scaleX(1)}}
+
+/* offer */
+.offer{display:flex;flex-direction:column;margin-top:38px}
+.orow{display:grid;grid-template-columns:54px 1fr;gap:22px;padding:24px 0;border-bottom:1px solid var(--line)}
+.orow:first-child{padding-top:6px}
+.orow .onum{font-family:var(--display);font-weight:600;font-size:27px;color:var(--line2);line-height:1}
+.orow h4{font-size:18px;font-weight:600;margin-bottom:7px}
+.orow p{font-size:15px;color:var(--ink2);line-height:1.55;max-width:64ch}
+.status{display:flex;gap:18px;margin-top:34px;background:var(--panel);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:22px 26px}
+.status .stag{flex:0 0 auto;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);padding-top:2px}
+.status p{font-size:15px;color:var(--ink2);line-height:1.6}
+.status p b{color:var(--ink);font-weight:600}
+@media(max-width:560px){.status{flex-direction:column;gap:8px}}
+
+/* model dark */
+.model{background:var(--green-deep);color:var(--paper)}
+.model .eyebrow{color:#e0a25f}
+.model h2{color:var(--paper)}
+.model .sechead p.lead{color:#cfdad4}
+.mcols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.mcell{border-top:2px solid rgba(255,255,255,.16);padding-top:18px}
+.mcell h5{font-size:16px;font-weight:600;color:#e0a25f;margin-bottom:9px}
+.mcell p{font-size:14.5px;color:#c8d2cd;line-height:1.55}
+.modelnote{margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);font-size:15px;color:#cfdad4;max-width:74ch;line-height:1.6}
+.modelnote b{color:var(--paper);font-weight:600}
+@media(max-width:720px){.mcols{grid-template-columns:1fr;gap:22px}}
+
+/* contact */
+.contact{text-align:left}
+.asks{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 34px}
+.asks span{font-size:14px;color:var(--ink2);background:var(--paper);border:1px solid var(--line2);border-radius:100px;padding:8px 16px}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:var(--paper);font-weight:600;font-size:16px;
+  padding:15px 28px;border-radius:100px;transition:transform .2s ease,background .2s ease}
+.cta-btn:hover{transform:translateY(-2px);background:var(--green-deep)}
+.cta-btn svg{width:17px;height:17px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:42px 0 48px;margin-top:10px}
+.footin{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px}
+.footin .fbrand{font-family:var(--display);font-weight:700;font-size:20px}
+.footin .ftag{font-family:var(--display);font-style:italic;font-size:16px;color:var(--ink2);margin-top:4px}
+.footin .fmeta{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);text-align:right;line-height:1.8}
+:focus-visible{outline:2.5px solid var(--amber);outline-offset:3px;border-radius:3px}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="navin">
+    <a href="#top" class="brand">Liminal<span class="dot">.</span></a>
+    <div class="navlinks">
+      <a href="#vision">Vision</a>
+      <a href="#moat">The idea</a>
+      <a href="#offer">What we build</a>
+      <a href="#model">Model</a>
+      <a href="#contact" class="navcta">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="chip"><b></b> Concept &amp; early build · AI course written · pilot next</div>
+    <h1 class="serif">Change <span class="hl strike">how</span> students learn?<br>No. Change <span class="hl keep">what</span>.</h1>
+    <p class="deck">Liminal builds intellectually serious, interdisciplinary courses for schools — and the teacher training and platform that let an ordinary school actually deliver them. <b>The first course is Artificial Intelligence.</b> Conflict and Digital Society follow.</p>
+  </div>
+</header>
+
+<section id="vision">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="eyebrow">Why now</span>
+      <h2 class="serif">A curriculum built for a world that no longer exists.</h2>
+    </div>
+    <div class="split reveal">
+      <div class="blk">
+        <h3>The problem</h3>
+        <p>Secondary content has barely moved in decades, while the world it claims to prepare students for has changed beyond recognition. The whole education debate obsesses over <em>how</em> students learn — the next platform, the next tutor, the next adaptive engine. The harder and more important question is <em>what</em> they should be learning at all.</p>
+      </div>
+      <div class="blk">
+        <h3>The opening</h3>
+        <p>International schools, progressive independents, and a growing cohort of state schools are actively looking for courses that feel genuinely relevant to the lives young people are walking into. They adopt at their own discretion, and the appetite is real and unmet. That is where Liminal starts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="beliefs" style="padding-top:0">
+  <div class="wrap">
+    <div class="sechead reveal"><span class="eyebrow amber">What we believe</span></div>
+    <div class="beliefs">
+      <div class="belief reveal"><div class="bn">i</div><h4 class="serif">Change what, not how</h4><p>AI should change what young people learn, not only how they learn it. The content is the real frontier — and it is the one being ignored.</p></div>
+      <div class="belief reveal"><div class="bn">ii</div><h4 class="serif">Understanding lives between subjects</h4><p>AI, conflict, the information environment — none of them respect subject boundaries. Real understanding is interdisciplinary by necessity, not decoration.</p></div>
+      <div class="belief reveal"><div class="bn">iii</div><h4 class="serif">Learning is human</h4><p>Learning is a social, constructive act. People teach; technology serves the teacher. We protect the relationship at the centre of the classroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="moat" id="moat">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="eyebrow">The idea that makes it work</span>
+      <h2 class="serif">Built so it doesn't go stale.</h2>
+      <p class="lead">The fair objection to any “AI course” is that it dates the moment it ships. Liminal is built on the ideas that don't.</p>
+    </div>
+    <div class="moatgrid reveal">
+      <div class="moatcol left">
+        <div class="lab">Refreshes &nbsp;<span class="tag">— the example layer, on a cadence</span></div>
+        <ul class="transient">
+          <li>this month's frontier model</li>
+          <li>the tool everyone's using</li>
+          <li>today's benchmark</li>
+          <li>this week's headline</li>
+        </ul>
+      </div>
+      <div class="moatcol right">
+        <div class="lab">Endures &nbsp;<span class="tag" style="color:var(--green)">— the concept layer, built to last</span></div>
+        <ul class="durable">
+          <li class="serif">Intelligence</li>
+          <li class="serif">Power</li>
+          <li class="serif">Agency</li>
+          <li class="serif">Justice</li>
+        </ul>
+      </div>
+    </div>
+    <p class="moatnote reveal"><b>Currency is a subscription, not the school's problem.</b> The examples refresh on a defined cadence; the concepts endure. It's the same reason a great economics course outlives any single recession.</p>
+  </div>
+</section>
+
+<section id="offer">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="eyebrow amber">What a school actually buys</span>
+      <h2 class="serif">Three things, sold together.</h2>
+    </div>
+    <div class="offer reveal">
+      <div class="orow"><div class="onum serif">01</div><div><h4>The course</h4><p>A serious interdisciplinary qualification, designed for comparability to recognised standards through an awarding partner — not a watered-down enrichment unit.</p></div></div>
+      <div class="orow"><div class="onum serif">02</div><div><h4>The teachers</h4><p>Training and a platform that let a non-specialist teacher deliver it well. Staffing — not content — is what stops new school subjects from scaling. We design around that constraint instead of pretending it away.</p></div></div>
+      <div class="orow"><div class="onum serif">03</div><div><h4>The experience</h4><p>Students work directly with the forces reshaping the world they're inheriting, and leave with the knowledge and judgement to understand and act within it.</p></div></div>
+    </div>
+    <div class="status reveal">
+      <div class="stag">Status</div>
+      <p><b>Today:</b> the AI course is designed, Unit 1 is fully written, and a research-grounded method for enabling non-specialist teachers is built. <b>Next:</b> a pilot that tests the one claim everything rests on — that a trained non-specialist can deliver this to a high standard. Honest about the stage; serious about the work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="model" id="model">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="eyebrow">How it earns</span>
+      <h2 class="serif">Recurring by design.</h2>
+      <p class="lead">Awarding is the wrong layer to own — regulated, low-margin, incumbent-held. The content, the teaching capability, and the platform are the right ones.</p>
+    </div>
+    <div class="mcols reveal">
+      <div class="mcell"><h5>School subscription</h5><p>Platform access, course materials, and the continuous updates that keep the content current. Recurring by nature.</p></div>
+      <div class="mcell"><h5>Training &amp; certification</h5><p>Per-teacher training and certification — the core engine, not an add-on. New teachers every year, refreshers, content updates.</p></div>
+      <div class="mcell"><h5>Awarding by partnership</h5><p>A recognised awarding body provides the regulated layer. The content, training, and platform stay ours, whoever awards.</p></div>
+    </div>
+    <p class="modelnote reveal"><b>Land and expand.</b> One course in the door makes the second and third far cheaper to sell — same school, same platform, same trained teachers. That turns “a course an incumbent could build” into “a platform with recurring revenue and a repeatable engine.”</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sechead reveal">
+      <span class="eyebrow amber">Where it's going — and who I'm looking to meet</span>
+      <h2 class="serif">International first. Recognition next.</h2>
+      <p class="lead">International schools adopt at their own discretion — the fastest route to revenue and to real-world evidence. Formal recognition follows from proof, funded by it rather than waited on.</p>
+    </div>
+    <div class="asks reveal">
+      <span>Pilot schools</span>
+      <span>An awarding partner</span>
+      <span>EdTech &amp; assessment builders</span>
+      <span>Anyone who thinks the <em>content</em> of education is the thing worth fixing</span>
+    </div>
+    <div class="reveal">
+      <a class="cta-btn" href="mailto:hello@liminal.education?subject=Liminal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg>
+        Start a conversation
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footin">
+    <div>
+      <div class="fbrand serif">Liminal<span style="color:var(--amber)">.</span></div>
+      <div class="ftag serif">The courses the century actually needs.</div>
+    </div>
+    <div class="fmeta">
+      Interdisciplinary qualifications<br>
+      Early-stage · confidential<br>
+      hello@liminal.education
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){ nav.classList.toggle('scrolled', window.scrollY>12); };
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(function(el){el.classList.add('in');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  items.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
